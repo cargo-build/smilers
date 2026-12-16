@@ -50,12 +50,6 @@ impl Picker {
             this.refresh(cx);
         })
         .detach();
-        cx.observe_window_activation(window, |this, window, _| {
-            if !window.is_window_active() {
-                this.hide(window)
-            }
-        })
-        .detach();
         let (store, history, error) = match Store::open() {
             Ok((store, data)) => (Some(store), data, None),
             Err(e) => (
@@ -218,7 +212,7 @@ impl Picker {
 }
 
 impl Render for Picker {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let page = self.selected / PAGE;
         let start = page * PAGE;
         let name = TABS.iter().find(|t| t.0 == self.tab).expect("known tab").2;
@@ -310,6 +304,11 @@ impl Render for Picker {
             .flex()
             .items_center()
             .justify_center()
+            .opacity(if window.is_window_hovered() {
+                1.0
+            } else {
+                0.35
+            })
             .bg(rgb(0x191922))
             .text_color(rgb(0xf1edff))
             .capture_key_down(cx.listener(Self::key))

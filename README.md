@@ -49,7 +49,8 @@ After an upgrade, stop the old process before opening the new version. The nxos 
 | Arrows, Page Up/Down, wheel | Move the selection or change pages |
 | Enter or click | Copy and close |
 | Ctrl+D or right-click | Pin or unpin. Pins lead All and have a separate star tab |
-| Escape, focus loss or Mod+E | Dismiss |
+| Pointer leaves or returns | Fade to 35% or restore full opacity without resetting the picker |
+| Escape or Mod+E | Dismiss |
 
 The 📊 tab ranks selected emoji by lifetime copy count, highest first. Ties follow catalogue order. Pins do not affect counts. Every used emoji remains in the ranking. Counts and favorites
 live in `$XDG_STATE_HOME/smilers/usage.redb` (default

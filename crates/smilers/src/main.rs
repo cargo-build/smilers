@@ -82,6 +82,7 @@ fn open(app: &mut App, show: bool) {
         app_id: Some("smilers".into()),
         window_bounds: Some(WindowBounds::Windowed(bounds)),
         titlebar: None,
+        linux_window_background: gpui::LinuxWindowBackground::Transparent,
         focus: false,
         show,
         ..Default::default()

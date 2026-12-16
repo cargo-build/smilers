@@ -7,10 +7,10 @@ without threats, imperative commands or bans. Execution status does not live
 here: implemented capability, pending tests and known gaps belong to the owning
 issue and the [map](map/README.md).
 
-No declarations yet. Add the first row with the file that states it.
 
 | Declaration | Statement |
 |---|---|
+| [Picker](rules/0001-DECL-picker.md) | Select and copy a favorite or matching emoji on Wayland. |
 
 ## When a declaration is needed
 

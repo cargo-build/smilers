@@ -8,6 +8,12 @@ help:
 build:
     cargo build
 
+# Install the native executable with the flake runtime libraries.
+install: build
+    install -Dm755 target/debug/smilers "$HOME/.local/bin/smilers.new"
+    patchelf --add-rpath "${SMILERS_RPATH:?run inside the project flake}" "$HOME/.local/bin/smilers.new"
+    mv -f "$HOME/.local/bin/smilers.new" "$HOME/.local/bin/smilers"
+
 # Type-check the workspace.
 check:
     cargo check --workspace

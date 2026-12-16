@@ -1,26 +1,16 @@
-# Source map
+# Smilers source map
 
-Entry point for the project's responsibility → architecture → implementation →
-verification contract. The map is maintained with the code: a change that moves
-a declaration, a module or an interface updates this tree in the same task.
+[Documentation](../README.md) · [Picker contract](../rules/0001-DECL-picker.md)
 
-**Selected depth:** contracts only until the source-map tooling lands; measured
-per-function lines and tokens join this tree with that tooling.
+One executable owns the Wayland picker. Niri binds Mod+E outside this repository.
+The [function inventory](metrics.json) covers named Rust declarations and
+closures in the four source modules including unit tests. Tree-sitter Rust
+provides definition spans without outer attributes, macros are not expanded.
+The initial scaffold had only a placeholder main. No comparable prior metrics.
 
-**Scope:** `crates/` — application code. Tests and fixtures are outside the
-measured source scope; test behavior is linked from the module cards.
-
-## Desired behavior of the whole system
-
-smilers <one sentence: the system's contract>. Desired behavior is
-owned by [declarations](../rules.md); this map binds it to code.
-
-| Contract | Owner | Binding |
-|---|---|---|
-| <responsibility> | <crate or module> | <path or card> |
-
-## Working rules
-
-- One card per crate or module under `doc/map/`.
-- A card names its responsibility, its public surface and the declarations it serves.
-- Generated views are never behavioral test evidence.
+| Owner | Contract and verification |
+|---|---|
+| [Process](process.md) | One resident application and a toggled window |
+| [Picker](picker.md) | Interaction, selection and copy |
+| [Search](search.md) | Unicode text entry |
+| [Catalog](catalog.md) | Local lookup and persistent history |

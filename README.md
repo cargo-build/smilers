@@ -1,6 +1,6 @@
 # smilers
 
-<One sentence about the project.>
+A native Wayland emoji picker built with Rust and GPUI-CE. Search locally in English or Russian, pin favorites and copy a single emoji.
 
 ## Navigation
 
@@ -31,3 +31,36 @@ and declared minimum when installing the tool.
 The updater changes dependency requirements and resolution and stops at the first
 failure. Before completing the update, review skipped releases, the effective
 toolchain and declared minimum Rust version, and migrate affected APIs if needed.
+
+## Desktop use
+
+Run `nix develop -c just install` from the default workspace. This installs
+`~/.local/bin/smilers` with the flake's library paths. On nxos, Niri runs
+`/home/wave/.local/bin/smilers` on Mod+E. The app ID is
+`smilers`. Use a focused floating rule so typing immediately searches.
+
+Niri preloads the picker with `--background` at login. A normal invocation also works from a cold start. Further invocations toggle its window
+through `$XDG_RUNTIME_DIR/smilers.sock`. The process stays alive between picks.
+After an upgrade, stop the old process before opening the new version. The nxos startup rule selects the RTX 3050 with ZED_DEVICE_ID=25a2 and nvidia-offload.
+
+| Input | Result |
+|---|---|
+| Type | Search all names and tags, including Russian keywords |
+| Arrows, Page Up/Down, wheel | Move the selection or change pages |
+| Enter or click | Copy and close |
+| Ctrl+D or right-click | Pin or unpin. Pins lead All and have a separate star tab |
+| Escape, focus loss or Mod+E | Dismiss |
+
+The 📊 tab ranks selected emoji by lifetime copy count, highest first. Ties follow catalogue order. Pins do not affect counts. The clock tab shows the last 36 distinct selections. History and favorites
+live in `$XDG_STATE_HOME/smilers/history.json` (default
+`~/.local/state/smilers/history.json`). Use a color emoji font such as Noto Color Emoji.
+
+## Data
+
+[Embedded catalogue](crates/smilers/data/emoji.tsv) derives from
+[Emojibase 18.0.0](https://www.npmjs.com/package/emojibase-data/v/18.0.0)
+under its [MIT license](crates/smilers/data/LICENSE). The source is
+`en/data.json` joined to `ru/data.json` by hexcode, in English source order.
+Skip ungrouped records, components (group 2) and versions newer than Emoji 17 for the installed Noto font. Columns are group, emoji,
+English label and the lowercased Russian label plus English and Russian tags
+with Cyrillic yo folded to ye. No network request is needed to search.

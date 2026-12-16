@@ -50,11 +50,12 @@
 
           # The Rust toolchain is the operator's rustup install, never a nixpkgs
           # substitute: `cargo`/`rustc` must be the same build as `clippy`.
-          nativeBuildInputs = with pkgs; [ pkg-config cmake just python3 jq ];
+          nativeBuildInputs = with pkgs; [ patchelf pkg-config cmake just python3 jq ];
 
           buildInputs = libraries;
 
           LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath libraries;
+          SMILERS_RPATH = pkgs.lib.makeLibraryPath libraries;
           PKG_CONFIG_PATH = pkgs.lib.makeSearchPathOutput "dev" "lib/pkgconfig" libraries;
 
           shellHook = ''

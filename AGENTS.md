@@ -1,8 +1,8 @@
 # AGENTS.md — smilers
 
-<One paragraph: what this project is, what it is for, and what it is not.>
+Smilers is a local Wayland emoji picker. The compositor owns its shortcut.
 
-**Stack:** <languages, runtimes, key crates/libraries.>
+**Stack:** Rust 2024, GPUI-CE, Wayland.
 
 **Read first:** [documentation hub](doc/README.md) for destinations,
 [roadmap](doc/roadmap.md) for the next step, [issue queue](doc/issues/open.md)

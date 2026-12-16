@@ -1,0 +1,11 @@
+/.direnv/
+/.jj/cache/
+.envrc.local
+__pycache__/
+*.py[cod]
+/target
+/target-musl
+
+# Nested repositories of the wrapper layout keep their own history.
+/repos/*/
+!/repos/README.md

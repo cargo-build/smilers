@@ -51,9 +51,10 @@ After an upgrade, stop the old process before opening the new version. The nxos 
 | Ctrl+D or right-click | Pin or unpin. Pins lead All and have a separate star tab |
 | Escape, focus loss or Mod+E | Dismiss |
 
-The 📊 tab ranks selected emoji by lifetime copy count, highest first. Ties follow catalogue order. Pins do not affect counts. The clock tab shows the last 36 distinct selections. History and favorites
-live in `$XDG_STATE_HOME/smilers/history.json` (default
-`~/.local/state/smilers/history.json`). Use a color emoji font such as Noto Color Emoji.
+The 📊 tab ranks selected emoji by lifetime copy count, highest first. Ties follow catalogue order. Pins do not affect counts. Every used emoji remains in the ranking. Counts and favorites
+live in `$XDG_STATE_HOME/smilers/usage.redb` (default
+`~/.local/state/smilers/usage.redb`). Use a color emoji font such as Noto Color Emoji.
+When creating the redb tables, Smilers imports existing counts and pins once from a sibling `history.json`. The legacy file remains untouched.
 
 ## Data
 

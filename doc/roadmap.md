@@ -5,7 +5,7 @@
 ## Local picker
 
 Keep selection and search offline. Preserve explicit pins independently of
-recent usage. [Picker contract](rules/0001-DECL-picker.md) and
+usage counts. [Picker contract](rules/0001-DECL-picker.md) and
 [source map](map/README.md) cover the first desktop release.
 
 Verify with `just prepare`, then open and dismiss the picker twice under Niri.

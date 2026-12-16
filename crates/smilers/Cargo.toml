@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+redb = "5.0.1"
 gpui = { package = "gpui-ce", version = "0.3", default-features = false }
 gpui_platform = { package = "gpui_ce_platform", version = "0.3", default-features = false, features = ["wayland"] }
 unicode-segmentation = "1"

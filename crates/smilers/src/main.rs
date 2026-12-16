@@ -1,6 +1,7 @@
 mod catalog;
 mod picker;
 mod search;
+mod store;
 
 use anyhow::{Context, Result};
 use gpui::{App, Bounds, QuitMode, WindowBounds, WindowOptions, prelude::*, px, size};

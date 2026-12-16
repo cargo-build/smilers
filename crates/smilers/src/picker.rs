@@ -1,6 +1,7 @@
 use crate::{
-    catalog::{Emoji, History, Tab, catalog, state_path},
+    catalog::{Emoji, History, Tab, catalog},
     search::SearchField,
+    store::Store,
 };
 use gpui::{
     ClipboardItem, Context, Entity, KeyDownEvent, MouseButton, ScrollWheelEvent, Window, div,
@@ -9,11 +10,10 @@ use gpui::{
 
 const COLUMNS: usize = 9;
 const PAGE: usize = COLUMNS * 5;
-const TABS: [(Tab, &str, &str); 13] = [
+const TABS: [(Tab, &str, &str); 12] = [
     (Tab::All, "All", "All emoji"),
     (Tab::Favorites, "★", "Favorites"),
     (Tab::Frequent, "📊", "Most used"),
-    (Tab::Recent, "◷", "Recent"),
     (Tab::Group(0), "😀", "Smileys"),
     (Tab::Group(1), "👋", "People"),
     (Tab::Group(3), "🐻", "Nature"),
@@ -30,6 +30,7 @@ pub struct Picker {
     all: Vec<Emoji>,
     rows: Vec<Emoji>,
     history: History,
+    store: Option<Store>,
     error: Option<String>,
     tab: Tab,
     selected: usize,
@@ -55,9 +56,10 @@ impl Picker {
             }
         })
         .detach();
-        let (history, error) = match state_path().and_then(|path| History::load(&path)) {
-            Ok(data) => (data, None),
+        let (store, history, error) = match Store::open() {
+            Ok((store, data)) => (Some(store), data, None),
             Err(e) => (
+                None,
                 History::default(),
                 Some(format!("Cannot load history: {e}")),
             ),
@@ -69,6 +71,7 @@ impl Picker {
             all,
             rows,
             history,
+            store,
             error,
             tab: Tab::All,
             selected: 0,
@@ -102,20 +105,16 @@ impl Picker {
         cx.notify();
     }
 
-    fn save(&mut self) {
-        if self.error.is_none()
-            && let Err(e) = state_path().and_then(|path| self.history.save(&path))
-        {
-            self.error = Some(format!("Cannot save history: {e}"));
-        }
-        if let Some(error) = &self.error {
-            eprintln!("{error}")
-        }
-    }
-
     fn favorite(&mut self, e: Emoji, cx: &mut Context<Self>) {
-        self.history.toggle(e.glyph);
-        self.save();
+        let Some(store) = &self.store else {
+            return;
+        };
+        if let Err(e) = store.toggle(&mut self.history, e.glyph) {
+            self.error = Some(format!("Cannot save favorite: {e}"));
+            cx.notify();
+            return;
+        }
+        self.error = None;
         let old = self.selected;
         self.refresh(cx);
         self.selected = self
@@ -127,8 +126,12 @@ impl Picker {
 
     fn copy(&mut self, e: Emoji, window: &mut Window, cx: &mut Context<Self>) {
         cx.write_to_clipboard(ClipboardItem::new_string(e.glyph.to_owned()));
-        self.history.remember(e.glyph);
-        self.save();
+        if let Some(store) = &self.store {
+            self.error = store
+                .record(&mut self.history, e.glyph)
+                .err()
+                .map(|e| format!("Cannot save count: {e}"));
+        }
         self.hide(window);
     }
 
@@ -241,7 +244,9 @@ impl Render for Picker {
                     this.tab = tab;
                     this.refresh(cx)
                 }))
-                .when(i == 2 || i >= 4, |d| d.font_family("Noto Color Emoji"))
+                .when(matches!(tab, Tab::Frequent | Tab::Group(_)), |d| {
+                    d.font_family("Noto Color Emoji")
+                })
                 .child(icon)
         });
         let tiles = self
@@ -285,7 +290,6 @@ impl Render for Picker {
                                 .child(match self.tab {
                                     Tab::Favorites => "Right-click an emoji to pin it",
                                     Tab::Frequent => "Copy emoji to build your ranking",
-                                    Tab::Recent => "Copied emoji will appear here",
                                     _ => "No matches",
                                 }),
                         )

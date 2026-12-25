@@ -2,6 +2,11 @@
 
 A native Wayland emoji picker built with Rust and GPUI-CE. Search locally in English or Russian, pin favorites and copy a single emoji.
 
+## License
+
+Smilers is available under the [MIT License](LICENSE). The embedded
+[Emojibase catalog](#data) retains its [own MIT notice](crates/smilers/data/LICENSE).
+
 ## Navigation
 
 - [Agent router](AGENTS.md) — constraints, skills, workspaces.
